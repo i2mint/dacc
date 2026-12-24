@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dacc"
-version = "0.0.2"
+version = "0.0.3"
 description = "A declarative approache to data access object construction"
 readme = "README.md"
 requires-python = ">=3.10"
