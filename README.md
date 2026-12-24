@@ -10,7 +10,7 @@ involving properties and cached_properties...
 
 ## Example
 
-Here is a full, and real, example of usage.
+Here is a full example of usage. The visitor id, IP addresses and coordinates shown are made up.
 
 Here we tap into some website visitor data (in mongoDB) that has IP addresses for every visit, 
 and use those to get approximate geo-coordinates for the visit.
@@ -109,42 +109,42 @@ Get an `ip_list` for a given visitor
 
 <!-- wads-docs: skip fragment; dflow comes from the legacy example above -->
 ```python
-dflow.get_data('ip_list', visitor_id='201411301840218052872011')
+dflow.get_data('ip_list', visitor_id='200001010000000000000001')
 ```
 
 ```
-['86.73.225.225',
- '86.73.225.225',
- '84.103.117.129',
- '84.103.117.129',
- '84.103.117.129',
- '84.103.117.129',
- '84.103.117.129',
- '84.103.117.129',
- '84.103.117.129',
- '84.103.117.129',
- '84.103.117.129',
- '84.103.117.129',
- '84.103.117.129',
- '84.103.117.129',
- '86.73.225.248',
- '86.73.225.225',
- '86.73.225.225',
- '86.73.225.225',
- '86.73.225.225',
- '86.73.225.225',
- '86.73.225.225',
- '86.73.225.225']
+['198.51.100.20',
+ '198.51.100.20',
+ '192.0.2.10',
+ '192.0.2.10',
+ '192.0.2.10',
+ '192.0.2.10',
+ '192.0.2.10',
+ '192.0.2.10',
+ '192.0.2.10',
+ '192.0.2.10',
+ '192.0.2.10',
+ '192.0.2.10',
+ '192.0.2.10',
+ '192.0.2.10',
+ '198.51.100.21',
+ '198.51.100.20',
+ '198.51.100.20',
+ '198.51.100.20',
+ '198.51.100.20',
+ '198.51.100.20',
+ '198.51.100.20',
+ '198.51.100.20']
 ```
 Get a count of the locations coordinates where visitor was present.
 
 <!-- wads-docs: skip fragment; dflow comes from the legacy example above -->
 ```python
-dflow.get_data('latlon_counts', visitor_id='201411301840218052872011')
+dflow.get_data('latlon_counts', visitor_id='200001010000000000000001')
 ```
 
 |    |     lat |    lon |   count |
 |---:|--------:|-------:|--------:|
-|  0 | 48.9258 | 2.4453 |       1 |
-|  1 | 48.9102 | 2.5532 |      12 |
-|  2 | 48.9258 | 2.4453 |       9 |
+|  0 | 10.5000 | 5.5000 |       1 |
+|  1 | 10.0000 | 5.0000 |      12 |
+|  2 | 10.5000 | 5.5000 |       9 |
