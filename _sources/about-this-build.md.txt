@@ -5,7 +5,7 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-22 22:40 UTC** from commit <a href="https://github.com/i2mint/dacc/commit/44f3d89ee96fb64a3ebb806cba634ed5ab9115d8"><code>44f3d89</code></a> on branch <code>master</code>, for **dacc 0.0.2** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-24 01:04 UTC** from commit <a href="https://github.com/i2mint/dacc/commit/34a8892de0e98890914f253b945f19dc6da8460b"><code>34a8892</code></a> on branch <code>master</code>, for **dacc 0.0.3** (from <code>pyproject.toml</code>).
 
 :::{note}
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -15,9 +15,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/dacc/commit/44f3d89ee96fb64a3ebb806cba634ed5ab9115d8"><code>44f3d89ee96fb64a3ebb806cba634ed5ab9115d8</code></a> |
+| Commit | <a href="https://github.com/i2mint/dacc/commit/34a8892de0e98890914f253b945f19dc6da8460b"><code>34a8892de0e98890914f253b945f19dc6da8460b</code></a> |
 | Branch | <code>master</code> |
-| Tags at this commit | none |
+| Tags at this commit | <code>0.0.3</code> |
 | Working tree | clean |
 | Remote | <code>https://github.com/i2mint/dacc</code> |
 
@@ -26,15 +26,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>i2mint/dacc</code> |
-| Run | <a href="https://github.com/i2mint/dacc/actions/runs/45078936122">45078936122</a> |
+| Run | <a href="https://github.com/i2mint/dacc/actions/runs/51478699875">51478699875</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>44f3d89ee96fb64a3ebb806cba634ed5ab9115d8</code> (in the history of the built commit) |
+| Event commit | <code>71f4d2ec99409c70f3211bf6b28c429bba1a9351</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.23 |
+| epythet | 0.2.32 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -53,14 +53,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/dacc/0.0.2/">0.0.2</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/dacc/0.0.3/">0.0.3</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/dacc && cd dacc
-git checkout 44f3d89ee96fb64a3ebb806cba634ed5ab9115d8
-pip install "epythet==0.2.23"
+git checkout 34a8892de0e98890914f253b945f19dc6da8460b
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

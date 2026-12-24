@@ -1,36 +1,38 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-22T22:40:45Z",
+  "built_at": "2026-12-24T01:04:31Z",
   "package": {
     "name": "dacc",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "display_name": "dacc",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "44f3d89ee96fb64a3ebb806cba634ed5ab9115d8",
-    "short_commit": "44f3d89",
+    "commit": "34a8892de0e98890914f253b945f19dc6da8460b",
+    "short_commit": "34a8892",
     "branch": "master",
-    "tags": [],
+    "tags": [
+      "0.0.3"
+    ],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/dacc",
-    "commit_url": "https://github.com/i2mint/dacc/commit/44f3d89ee96fb64a3ebb806cba634ed5ab9115d8",
+    "commit_url": "https://github.com/i2mint/dacc/commit/34a8892de0e98890914f253b945f19dc6da8460b",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/dacc",
-    "sha": "44f3d89ee96fb64a3ebb806cba634ed5ab9115d8",
+    "sha": "71f4d2ec99409c70f3211bf6b28c429bba1a9351",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "45078936122",
-    "run_url": "https://github.com/i2mint/dacc/actions/runs/45078936122",
+    "run_id": "51478699875",
+    "run_url": "https://github.com/i2mint/dacc/actions/runs/51478699875",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,11 +62,11 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.2",
+    "latest": "0.0.3",
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/dacc && cd dacc\ngit checkout 44f3d89ee96fb64a3ebb806cba634ed5ab9115d8\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/dacc && cd dacc\ngit checkout 34a8892de0e98890914f253b945f19dc6da8460b\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,

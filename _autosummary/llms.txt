@@ -2,10 +2,9 @@
 
 > A declarative approache to data access object construction
 
-
 ## Pages in this subsection
 
-- [dacc](dacc.html.md): | &#96;ascertain_list&#96;(x)                          | ascertain_list(x) blah blah returns &#91;x&#93; if x is not...
+- [dacc](dacc.html.md): | ascertain_list(x) | ascertain_list(x) blah blah returns &#91;x&#93; if x is not already a list, and x itse...
 
 ## Optional
 

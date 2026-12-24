@@ -237,13 +237,13 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for dacc</h1><div class="highlight"><pre>
-<span></span><span class="n">__author__</span> <span class="o">=</span> <span class="s1">'thor'</span>
+<span></span><span class="n">__author__</span> <span class="o">=</span> <span class="s2">"thor"</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">has_non_callable_attr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">attr</span><span class="p">):</span>
-    <span class="k">return</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">attr</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">attr</span><span class="p">),</span> <span class="s1">'__call__'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">attr</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">attr</span><span class="p">),</span> <span class="s2">"__call__"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="ascertain_list">
@@ -291,80 +291,100 @@
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="n">kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">({</span><span class="s1">'verbose_level'</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">({</span><span class="s2">"verbose_level"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="p">[</span><span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'data_dependencies'</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"data_dependencies"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'data_makers'</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"data_makers"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">data_makers</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'data_storers'</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"data_storers"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">data_storers</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">mk_data_flow</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">mk_data_flow</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># make sure values of data_dependencies are lists</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">ascertain_list</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">k</span><span class="p">:</span> <span class="n">ascertain_list</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">}</span>
         <span class="c1"># default data_makers to functions of the same name as data_dependencies</span>
-        <span class="n">missing_data_makers</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_makers</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+        <span class="n">missing_data_makers</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span>
+            <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_makers</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+        <span class="p">)</span>
         <span class="n">bundles</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">missing_data_makers</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">data_makers</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">bundles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'verbose_level'</span><span class="p">):</span>
-            <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'verbose_level'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"verbose_level"</span><span class="p">):</span>
+            <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"verbose_level"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">bundles</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">"Bundles:"</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">bundles</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">((</span><span class="s2">"  </span><span class="si">{}</span><span class="s2">: </span><span class="se">\n</span><span class="s2">    </span><span class="si">{}</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="p">[</span><span class="n">k</span><span class="p">])))</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="p">(</span><span class="s2">"  </span><span class="si">{}</span><span class="s2">: </span><span class="se">\n</span><span class="s2">    </span><span class="si">{}</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="p">[</span><span class="n">k</span><span class="p">]))</span>
+                <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">put_in_store</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  Storing </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> in store'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Storing </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> in store"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">store</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">put_in_attr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  Storing </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> in attribute'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Storing </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> in attribute"</span><span class="p">)</span>
         <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">put_in_data_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  Storing </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> in data_dict attribute'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Storing </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> in data_dict attribute"</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'data_dict'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_dict</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'name'</span><span class="p">:</span> <span class="n">data</span><span class="p">}))</span>
+            <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"data_dict"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_dict</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">data</span><span class="p">}))</span>
         <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="n">data</span><span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">data</span><span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="c1"># if data_name not in self.data_dependencies.keys():</span>
         <span class="c1">#    raise ValueError("I have no data_dependencies for %s" % data_name)</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
-                   <span class="s1">'store'</span><span class="p">)</span> <span class="ow">and</span> <span class="n">data_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">store</span><span class="p">:</span>  <span class="c1"># if no data is input and the data exists in the store...</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"store"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">data_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">store</span>
+        <span class="p">):</span>  <span class="c1"># if no data is input and the data exists in the store...</span>
             <span class="c1"># return the stored data</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'  Getting </span><span class="si">{</span><span class="n">data_name</span><span class="si">}</span><span class="s1"> from store'</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"  Getting </span><span class="si">{</span><span class="n">data_name</span><span class="si">}</span><span class="s2"> from store"</span><span class="p">)</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">store</span><span class="p">[</span><span class="n">data_name</span><span class="p">]</span>
         <span class="k">elif</span> <span class="n">has_non_callable_attr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_name</span><span class="p">):</span>
             <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_name</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># determine what the data part of kwargs is</span>
-            <span class="n">input_data</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">get_subdict_and_remainder</span><span class="p">(</span><span class="n">kwargs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="p">[</span><span class="n">data_name</span><span class="p">])</span>
+            <span class="n">input_data</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">get_subdict_and_remainder</span><span class="p">(</span>
+                <span class="n">kwargs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="p">[</span><span class="n">data_name</span><span class="p">]</span>
+            <span class="p">)</span>
             <span class="c1"># determine what data we don't have</span>
-            <span class="n">missing_data_names</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="p">[</span><span class="n">data_name</span><span class="p">])</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">input_data</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+            <span class="n">missing_data_names</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="p">[</span><span class="n">data_name</span><span class="p">])</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span>
+                <span class="nb">list</span><span class="p">(</span><span class="n">input_data</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+            <span class="p">)</span>
             <span class="c1"># get the data we don't have</span>
             <span class="k">if</span> <span class="n">missing_data_names</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"  --&gt; </span><span class="si">{}</span><span class="s2"> requires </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">data_name</span><span class="p">,</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing_data_names</span><span class="p">)))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span>
+                    <span class="mi">3</span><span class="p">,</span>
+                    <span class="s2">"  --&gt; </span><span class="si">{}</span><span class="s2"> requires </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                        <span class="n">data_name</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing_data_names</span><span class="p">)</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
                 <span class="k">for</span> <span class="n">missing_dependency</span> <span class="ow">in</span> <span class="n">missing_data_names</span><span class="p">:</span>
-                    <span class="n">input_data</span><span class="p">[</span><span class="n">missing_dependency</span><span class="p">]</span> <span class="o">=</span> \
-                        <span class="bp">self</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">data_name</span><span class="o">=</span><span class="n">missing_dependency</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+                    <span class="n">input_data</span><span class="p">[</span><span class="n">missing_dependency</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span>
+                        <span class="n">data_name</span><span class="o">=</span><span class="n">missing_dependency</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+                    <span class="p">)</span>
         <span class="c1"># make the data</span>
         <span class="k">if</span> <span class="n">data_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_makers</span><span class="o">.</span><span class="n">keys</span><span class="p">()):</span>
             <span class="c1"># here the data needs to be made from data</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'  Making </span><span class="si">{</span><span class="n">data_name</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"  Making </span><span class="si">{</span><span class="n">data_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="n">kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">input_data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
             <span class="n">made_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_makers</span><span class="p">[</span><span class="n">data_name</span><span class="p">](</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
             <span class="c1"># store it if necessary</span>
-            <span class="k">if</span> <span class="n">data_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_storers</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_storers</span><span class="p">[</span><span class="n">data_name</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">data_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_storers</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_storers</span><span class="p">[</span><span class="n">data_name</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="p">):</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">data_storers</span><span class="p">[</span><span class="n">data_name</span><span class="p">](</span><span class="n">data_name</span><span class="p">,</span> <span class="n">made_data</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">made_data</span>
         <span class="k">else</span><span class="p">:</span>
@@ -373,37 +393,45 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_data_lite_and_broad</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="c1"># determine what the data part of kwargs is</span>
-        <span class="n">input_data</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="p">[</span><span class="n">data_name</span><span class="p">]}</span>
+        <span class="n">input_data</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="p">[</span><span class="n">data_name</span><span class="p">]</span>
+        <span class="p">}</span>
         <span class="c1"># input_data, kwargs = get_subdict_and_remainder(kwargs, self.data_dependencies[data_name])</span>
         <span class="c1"># determine what data we don't have</span>
-        <span class="n">missing_data_names</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="p">[</span><span class="n">data_name</span><span class="p">])</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">input_data</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+        <span class="n">missing_data_names</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_dependencies</span><span class="p">[</span><span class="n">data_name</span><span class="p">])</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">input_data</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+        <span class="p">)</span>
         <span class="c1"># get the data we don't have</span>
         <span class="k">if</span> <span class="n">missing_data_names</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">missing_dependency</span> <span class="ow">in</span> <span class="n">missing_data_names</span><span class="p">:</span>
-                <span class="n">input_data</span><span class="p">[</span><span class="n">missing_dependency</span><span class="p">]</span> <span class="o">=</span> \
-                    <span class="bp">self</span><span class="o">.</span><span class="n">get_data_lite_and_broad</span><span class="p">(</span><span class="n">data_name</span><span class="o">=</span><span class="n">missing_dependency</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+                <span class="n">input_data</span><span class="p">[</span><span class="n">missing_dependency</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_data_lite_and_broad</span><span class="p">(</span>
+                    <span class="n">data_name</span><span class="o">=</span><span class="n">missing_dependency</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+                <span class="p">)</span>
         <span class="c1"># make the data</span>
         <span class="k">if</span> <span class="n">data_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_makers</span><span class="o">.</span><span class="n">keys</span><span class="p">()):</span>
             <span class="c1"># here the data needs to be made from data</span>
             <span class="n">kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">input_data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
             <span class="n">made_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_makers</span><span class="p">[</span><span class="n">data_name</span><span class="p">](</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
             <span class="c1"># store it if necessary</span>
-            <span class="k">if</span> <span class="n">data_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_storers</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_storers</span><span class="p">[</span><span class="n">data_name</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">data_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_storers</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_storers</span><span class="p">[</span><span class="n">data_name</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="p">):</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">data_storers</span><span class="p">[</span><span class="n">data_name</span><span class="p">](</span><span class="n">data_name</span><span class="p">,</span> <span class="n">made_data</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">made_data</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># here all you want is the input_data</span>
             <span class="k">return</span> <span class="n">input_data</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">print_progress</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">min_level</span><span class="p">,</span> <span class="n">msg</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">verbose_level</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">print_progress</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">min_level</span><span class="p">,</span> <span class="n">msg</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">verbose_level</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="n">verbose_level</span> <span class="o">=</span> <span class="n">verbose_level</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose_level</span>
         <span class="k">if</span> <span class="n">verbose_level</span> <span class="o">&gt;=</span> <span class="n">min_level</span><span class="p">:</span>
-            <span class="n">msg</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">min_level</span> <span class="o">*</span> <span class="s1">' '</span> <span class="o">+</span> <span class="n">msg</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">min_level</span> <span class="o">*</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">msg</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">verbose</span><span class="p">(</span><span class="n">kwargs</span><span class="p">,</span> <span class="n">min_level</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-        <span class="k">return</span> <span class="p">(</span><span class="s1">'verbose'</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span> <span class="ow">and</span> <span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'verbose'</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">min_level</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">"verbose"</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span> <span class="ow">and</span> <span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">"verbose"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">min_level</span><span class="p">)</span></div>
 
 </pre></div>
         </article>
@@ -433,7 +461,7 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d58853b1"></script>
+</div><script src="../_static/documentation_options.js?v=7cc827d7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
